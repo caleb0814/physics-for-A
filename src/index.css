@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --maison-bg: #FAF8F4;
+    --maison-surface: #FFFFFF;
+    --maison-linen: #F3EFE7;
+    --maison-border: #E5DEC9;
+    --maison-border-strong: #CFC5AE;
+    --maison-ink: #1C1917;
+    --maison-muted: #6B6359;
+    --maison-orange: #D9531E;
+    --maison-orange-deep: #B84214;
+    --maison-forest: #2D5A43;
+    --maison-oxblood: #9B2C2C;
+    --maison-navy: #1E3A5F;
+    --maison-brass: #B88B3B;
+  }
+
+  body {
+    background-color: var(--maison-bg);
+    color: var(--maison-ink);
+    font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, .font-editorial {
+    font-family: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Luxury Maison Choreographed Entrance Keyframes */
+@keyframes maisonRevealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes maisonRevealScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.975) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes maisonRuleExpand {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes maisonWordmarkIn {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.42em;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.24em;
+    transform: translateY(0);
+  }
+}
+
+@keyframes maisonFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-maison-up {
+  opacity: 0;
+  animation: maisonRevealUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-maison-scale {
+  opacity: 0;
+  animation: maisonRevealScale 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-maison-rule {
+  transform-origin: center;
+  animation: maisonRuleExpand 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-maison-wordmark {
+  opacity: 0;
+  animation: maisonWordmarkIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-maison-fade {
+  animation: maisonFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Refined minimalist range inputs (Saddle & Hermès Orange) */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2.5px;
+  background: #DFD8C8;
+  border-radius: 0;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: #D9531E;
+  border: 2px solid #FAF8F4;
+  box-shadow: 0 0 0 1px #D9531E;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  background: #B84214;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: #D9531E;
+  border: 2px solid #FAF8F4;
+  box-shadow: 0 0 0 1px #D9531E;
+  cursor: pointer;
+}
+
+/* Minimal archival scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F3EFE7;
+}
+::-webkit-scrollbar-thumb {
+  background: #CFC5AE;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A89C84;
+}
+
+/* Zero clunky browser focus outlines on mouse click */
+[data-askable="true"]:focus:not(:focus-visible),
+svg [data-askable="true"]:focus {
+  outline: none;
+}
+
+/*
+ * Click-to-Ask Editorial Annotation Mode (ZERO glow, ZERO neon, ZERO dashed boxes!)
+ */
+.ask-mode-active [data-askable="true"] {
+  outline: none !important;
+  box-shadow: inset 0 -2px 0 0 #D9531E;
+  background-color: #FBF4EE;
+  cursor: pointer !important;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ask-mode-active [data-askable="true"]:hover {
+  background-color: #F7E8DB;
+  box-shadow: inset 0 -2px 0 0 #B84214;
+}
+
+.ask-mode-active svg [data-askable="true"] {
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  filter: none !important;
+  cursor: pointer !important;
+  transition: opacity 150ms ease;
+}
+
+.ask-mode-active svg [data-askable="true"]:hover {
+  opacity: 0.78;
+}
+
+svg [data-askable="true"] {
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+svg [data-askable="true"]:hover {
+  opacity: 0.82;
+}
